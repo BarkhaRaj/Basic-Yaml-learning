@@ -1,0 +1,66 @@
+name: Windows 11 Deployment Controller
+
+on:
+  workflow_dispatch:
+    inputs:
+      wave:
+        description: "Deployment wave (domestic / international)"
+        required: true
+        type: choice
+        options:
+          - domestic
+          - international
+
+      site_code:
+        description: "Site code (e.g., 6340)"
+        required: true
+        type: string
+
+      machine_type:
+        description: "Machine type (a001 = admin, t001 = test)"
+        required: true
+        type: choice
+        options:
+          - a001
+          - t001
+
+jobs:
+  deployment-decision:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Show deployment selection
+        run: |
+          echo "Deployment Request Summary"
+          echo "----------------------------"
+          echo "Wave        : ${{ inputs.wave }}"
+          echo "Site Code   : ${{ inputs.site_code }}"
+          echo "Machine     : ${{ inputs.machine_type }}"
+          echo "OS Version  : Windows 11 24H2"
+
+      - name: Validate deployment logic
+        run: |
+          if [ "${{ inputs.wave }}" = "domestic" ]; then
+            echo "Domestic wave selected"
+          else
+            echo "International wave selected"
+          fi
+
+      - name: Decide deployment target
+        run: |
+          if [ "${{ inputs.machine_type }}" = "a001" ]; then
+            echo "Admin station selected"
+            echo "Deploy Windows 11 24H2 to Admin workstation"
+          else
+            echo "Test workstation selected"
+            echo "Deploy Windows 11 24H2 to Test workstation"
+          fi
+
+      - name: Placeholder for SCCM / Intune
+        run: |
+          echo "This is where SCCM / Intune / PowerShell will be triggered"
+          echo "Parameters passed:"
+          echo "Wave=${{ inputs.wave }}"
+          echo "Site=${{ inputs.site_code }}"
+          echo "Machine=${{ inputs.machine_type }}"
+          echo "OS=Windows 11 24H2"
