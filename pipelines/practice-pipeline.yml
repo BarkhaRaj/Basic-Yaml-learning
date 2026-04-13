@@ -1,7 +1,0 @@
-
-name: Practice Pipeline
-
-steps:
-- step: Intro
-  displayName: "Learning pipelines"
-  script: echo "This is a practice pipeline"

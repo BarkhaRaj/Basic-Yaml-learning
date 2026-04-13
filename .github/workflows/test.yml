@@ -1,0 +1,20 @@
+name: My first YAML Workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      workstation_id:
+        description: "Workstation ID (e.g., t001, a001)"
+        required: true
+        type: string
+      windows_version:
+        description: "Windows version (e.g., Windows 11 25H2)"
+        required: true
+        type: string
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print message
+        run: echo "Hello Barkha! YAML is working ✅"
