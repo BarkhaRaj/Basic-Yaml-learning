@@ -23,6 +23,7 @@ on:
         options:
           - a001
           - t001
+          - c001
 
 jobs:
   deployment-decision:
